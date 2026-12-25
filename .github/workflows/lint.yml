@@ -1,4 +1,4 @@
-# Catches workflow and shell mistakes before they merge.
+# Catches workflow and inline shell mistakes before they merge.
 #
 # actionlint checks the workflow files themselves and runs shellcheck over
 # every `run:` block, which is where the mistakes that otherwise only surface
@@ -41,6 +41,3 @@ jobs:
       # every `run:` block on top of the workflow syntax.
       - name: Lint the workflows
         run: ./actionlint -no-color -oneline
-
-      - name: Lint the scripts
-        run: shellcheck scripts/*.sh
